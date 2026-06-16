@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>内容详情 | 知行记录</title>
+    <meta name="description" content="文章详情页，包含正文、目录、代码块、引用和上一篇下一篇导航。" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=ZCOOL+XiaoWei&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script src="assets/js/content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+      const helpers = window.siteHelpers;
+      helpers.applyTheme();
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug") || "build-personal-site-mvp";
+      const post = helpers.getPost(slug);
+      const allPosts = helpers.getAllPosts();
+      const currentIndex = allPosts.findIndex((item) => item.slug === slug);
+      const prev = allPosts[currentIndex + 1];
+      const next = allPosts[currentIndex - 1];
+      const toc = helpers.buildToc(post.body);
+
+      document.title = `${post.title} | 知行记录`;
+      document.getElementById("app").innerHTML = `
+        ${helpers.renderHeader("")}
+        <main class="shell">
+          <section class="page-hero">
+            <div class="eyebrow">${post.category}</div>
+          </section>
+          <section class="content-shell">
+            <article class="article-layout">
+              <h1>${post.title}</h1>
+              <div class="meta-row">
+                <span>${helpers.formatDate(post.date)}</span>
+                <span>${post.readingTime}</span>
+                <span>${post.tags.map((tag) => `#${tag}`).join(" / ")}</span>
+              </div>
+              <p class="lead">${post.excerpt}</p>
+              <div class="prose">${helpers.renderMarkdown(post.body)}</div>
+              <nav class="pager">
+                ${prev ? `<a href="article.html?slug=${prev.slug}">上一篇<br /><strong>${prev.title}</strong></a>` : `<span></span>`}
+                ${next ? `<a href="article.html?slug=${next.slug}">下一篇<br /><strong>${next.title}</strong></a>` : `<span></span>`}
+              </nav>
+            </article>
+            <aside class="toc">
+              <div class="eyebrow">目录</div>
+              <ul>
+                ${toc.map((item) => `<li><a href="#${item.id}">${item.text}</a></li>`).join("")}
+              </ul>
+            </aside>
+          </section>
+        </main>
+        ${helpers.renderFooter()}
+      `;
+      helpers.bindThemeToggle();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>博客与搜索 | 知行记录</title>
+    <meta name="description" content="浏览博客文章，并通过关键词和类型快速搜索内容。" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=ZCOOL+XiaoWei&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script src="assets/js/content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+      const helpers = window.siteHelpers;
+      helpers.applyTheme();
+      const posts = helpers.getAllPosts();
+      document.getElementById("app").innerHTML = `
+        ${helpers.renderHeader("blog.html")}
+        <main class="shell">
+          <section class="page-hero">
+            <div class="eyebrow">Search & Browse</div>
+            <h1>文章列表与基础搜索</h1>
+            <p>这里先覆盖标题、摘要、正文和标签搜索，同时支持按内容类型快速筛选，满足 MVP 的检索需求。</p>
+          </section>
+          <section class="search-panel">
+            <div class="filter-row">
+              <input id="search-input" type="search" placeholder="搜索标题、摘要、标签或正文..." />
+              <select id="type-filter">
+                <option value="all">全部内容</option>
+                <option value="blog">博客</option>
+                <option value="note">笔记</option>
+                <option value="project">项目</option>
+              </select>
+            </div>
+            <div class="search-tags" style="margin-top:16px;">
+              <button class="search-tag" data-keyword="前端">前端</button>
+              <button class="search-tag" data-keyword="Markdown">Markdown</button>
+              <button class="search-tag" data-keyword="搜索">搜索</button>
+              <button class="search-tag" data-keyword="项目">项目</button>
+            </div>
+          </section>
+          <section id="results" class="list"></section>
+        </main>
+        ${helpers.renderFooter()}
+      `;
+
+      function renderResults() {
+        const keyword = document.getElementById("search-input").value.trim().toLowerCase();
+        const type = document.getElementById("type-filter").value;
+        const filtered = posts.filter((item) => {
+          const hitType = type === "all" || item.type === type;
+          const target = [item.title, item.excerpt, item.tags.join(" "), helpers.plainTextFromBody(item.body)].join(" ").toLowerCase();
+          const hitKeyword = !keyword || target.includes(keyword);
+          return hitType && hitKeyword;
+        });
+        document.getElementById("results").innerHTML = filtered.length
+          ? filtered.map(helpers.cardTemplate).join("")
+          : `<div class="empty-state"><h3>没有找到匹配内容</h3><p>可以换个关键词，或切换到其他内容类型继续找。</p></div>`;
+      }
+
+      document.getElementById("search-input").addEventListener("input", renderResults);
+      document.getElementById("type-filter").addEventListener("change", renderResults);
+      document.querySelectorAll("[data-keyword]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.getElementById("search-input").value = button.dataset.keyword;
+          renderResults();
+        });
+      });
+
+      helpers.bindThemeToggle();
+      renderResults();
+    </script>
+  </body>
+</html>

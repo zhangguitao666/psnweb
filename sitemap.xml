@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/index.html</loc></url>
+  <url><loc>https://example.com/blog.html</loc></url>
+  <url><loc>https://example.com/notes.html</loc></url>
+  <url><loc>https://example.com/projects.html</loc></url>
+  <url><loc>https://example.com/about.html</loc></url>
+  <url><loc>https://example.com/archive.html</loc></url>
+  <url><loc>https://example.com/tags.html</loc></url>
+  <url><loc>https://example.com/article.html?slug=build-personal-site-mvp</loc></url>
+  <url><loc>https://example.com/article.html?slug=frontend-weekly-note-layout-system</loc></url>
+  <url><loc>https://example.com/article.html?slug=shipping-search-without-backend</loc></url>
+  <url><loc>https://example.com/article.html?slug=building-showcase-dashboard</loc></url>
+  <url><loc>https://example.com/article.html?slug=markdown-content-pipeline-notes</loc></url>
+  <url><loc>https://example.com/article.html?slug=about-learning-and-building</loc></url>
+</urlset>

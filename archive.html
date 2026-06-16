@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>归档 | 知行记录</title>
+    <meta name="description" content="按时间归档浏览全部内容。" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=ZCOOL+XiaoWei&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script src="assets/js/content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+      const helpers = window.siteHelpers;
+      helpers.applyTheme();
+      const groups = helpers.getAllPosts().reduce((acc, item) => {
+        const year = item.date.slice(0, 4);
+        acc[year] = acc[year] || [];
+        acc[year].push(item);
+        return acc;
+      }, {});
+      document.getElementById("app").innerHTML = `
+        ${helpers.renderHeader("archive.html")}
+        <main class="shell">
+          <section class="page-hero">
+            <div class="eyebrow">Archive</div>
+            <h1>时间归档</h1>
+            <p>按年份集中浏览内容，适合快速回顾近期输出。</p>
+          </section>
+          ${Object.entries(groups)
+            .map(
+              ([year, items]) => `
+                <section class="archive-group">
+                  <h2>${year}</h2>
+                  ${items
+                    .map(
+                      (item) => `
+                        <article class="content-card">
+                          <div class="meta-row"><span>${item.category}</span><span>${helpers.formatDate(item.date)}</span></div>
+                          <h3><a href="article.html?slug=${item.slug}">${item.title}</a></h3>
+                          <p>${item.excerpt}</p>
+                        </article>
+                      `
+                    )
+                    .join("")}
+                </section>
+              `
+            )
+            .join("")}
+        </main>
+        ${helpers.renderFooter()}
+      `;
+      helpers.bindThemeToggle();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>知行记录</title>
+    <link>https://example.com/</link>
+    <description>学习笔记、项目博客与个人文章</description>
+    <language>zh-cn</language>
+    <item>
+      <title>从 0 到 1 搭建个人内容站 MVP</title>
+      <link>https://example.com/article.html?slug=build-personal-site-mvp</link>
+      <description>把需求收束成一个可持续迭代的内容站，而不是一次性做成复杂平台。</description>
+      <pubDate>Mon, 15 Jun 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>笔记系统的页面布局拆分</title>
+      <link>https://example.com/article.html?slug=frontend-weekly-note-layout-system</link>
+      <description>记录我是如何把首页、列表页和详情页抽成统一视觉语言的。</description>
+      <pubDate>Fri, 12 Jun 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>没有后端时，如何先把站内搜索做起来</title>
+      <link>https://example.com/article.html?slug=shipping-search-without-backend</link>
+      <description>先用前端数据索引覆盖标题、摘要、正文和标签，足够支撑 MVP。</description>
+      <pubDate>Wed, 10 Jun 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

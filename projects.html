@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>项目记录 | 知行记录</title>
+    <meta name="description" content="项目展示与案例复盘页面，聚焦问题、方案与结果。" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=ZCOOL+XiaoWei&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script src="assets/js/content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+      const helpers = window.siteHelpers;
+      helpers.applyTheme();
+      document.getElementById("app").innerHTML = `
+        ${helpers.renderHeader("projects.html")}
+        <main class="shell">
+          <section class="page-hero">
+            <div class="eyebrow">Projects</div>
+            <h1>项目列表</h1>
+            <p>把项目从简单陈列升级成结构化叙事，说明背景、方案、交付与复盘。</p>
+          </section>
+          <section class="list">${helpers.getPostsByType("project").map(helpers.cardTemplate).join("")}</section>
+        </main>
+        ${helpers.renderFooter()}
+      `;
+      helpers.bindThemeToggle();
+    </script>
+  </body>
+</html>
